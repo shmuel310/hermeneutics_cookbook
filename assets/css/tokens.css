@@ -1,0 +1,193 @@
+/* ==========================================================================
+   HERMENEUTICA — Cookbook Visual System Tokens (assets/css/tokens.css)
+   Adapted from Agent Infra Cookbook ("The Agent Lab") DESIGN.md
+   Calm reading column, exact figures, one accent, light & dark themes.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Lab Sans";
+  src: url("../fonts/lab-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab Mono";
+  src: url("../fonts/lab-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  font-weight: 400;
+  size-adjust: 88%;
+  ascent-override: 113%;
+  descent-override: 37%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lab Sans Fallback";
+  src: local("Arial Bold"), local("Helvetica Neue Bold"), local("Liberation Sans Bold");
+  font-weight: 600 700;
+  size-adjust: 88%;
+  ascent-override: 113%;
+  descent-override: 37%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+  --sans: "Lab Sans", "Lab Sans Fallback", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: "Lab Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --sunken: #f1f4f8;
+
+  /* Text */
+  --ink: #12171b;
+  --muted: #485461;
+  --faint: #5e6a78;
+
+  /* Rules */
+  --line: #e0e5eb;
+  --line-strong: #c3ccd5;
+  --wire: #8794a1;
+
+  /* Hover & Overlays */
+  --hover: rgb(18 23 27 / 0.06);
+  --scrim: rgb(0 0 0 / 0.5);
+  --shadow: rgb(0 0 0 / 0.2);
+  --boundary: #354d65;
+
+  /* Action, selection, links (Single engineering blue accent) */
+  --accent: #00669e;
+  --accent-ink: #004f7b;
+  --accent-pale: #dbeefe;
+  --on-accent: #ffffff;
+
+  /* Semantic States */
+  --ok: #006a38;
+  --ok-pale: #ddf1e2;
+  --warn: #7e4a00;
+  --warn-pale: #fae8d7;
+  --danger: #91362e;
+  --danger-pale: #ffe4e0;
+
+  /* Data & Actor Series */
+  --series-1: #84beed;
+  --series-2: #d9af75;
+  --series-3: #9bc58d;
+  --series-ink: #12171b;
+  --held: #007068;
+
+  --actor-you: #00743e;
+  --actor-model: #00669e;
+  --actor-tool: #904c00;
+  --actor-session: #6450a0;
+  --actor-runtime: #546271;
+  --actor-error: #9b3f36;
+
+  /* Type scale */
+  --text-xs: 13px;
+  --text-sm: 15px;
+  --text-body: 17px;
+  --text-lg: 21px;
+  --text-xl: 26px;
+  --text-2xl: 34px;
+  --text-display: 46px;
+
+  /* Reading measure & Radii */
+  --measure: 68ch;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+
+  /* Elevation & Stage chrome */
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 18px 36px -22px rgb(16 24 40 / 0.28);
+  --raise: 0 0 0 1px var(--line), var(--shadow-card);
+  --stage: #eef1f5;
+  --stage-edge: #dde3ea;
+  --band: color-mix(in srgb, var(--stage) 55%, var(--surface));
+  --chip: var(--sunken);
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 0.06);
+
+  /* Motion */
+  --motion-fade: 200ms;
+  --motion-grow: 480ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout Shell */
+  --header-height: 64px;
+  --sidebar-width: 264px;
+
+  /* Legacy variable aliases so any remaining inline references stay 100% on-palette */
+  --bg-canvas: var(--paper);
+  --bg-canvas-alt: var(--sunken);
+  --surface-white: var(--surface);
+  --ink-primary: var(--ink);
+  --ink-body: var(--ink);
+  --ink-muted: var(--muted);
+  --ink-subtle: var(--faint);
+  --emerald-brand: var(--accent);
+  --emerald-accent: var(--accent-ink);
+  --emerald-soft: var(--accent-pale);
+  --gold-accent: var(--warn);
+  --crimson-accent: var(--danger);
+  --border-hairline: var(--line);
+  --border-strong: var(--line-strong);
+  --font-display: var(--sans);
+  --font-serif: var(--sans);
+  --font-mono: var(--mono);
+
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101419;
+  --surface: #171c22;
+  --sunken: #0b0f13;
+  --ink: #e8ecf0;
+  --muted: #abb6c1;
+  --faint: #919da9;
+  --line: #262c33;
+  --line-strong: #3b434c;
+  --wire: #788593;
+  --hover: rgb(232 236 240 / 0.08);
+  --boundary: #a9bdd2;
+  --accent: #4fa0db;
+  --accent-ink: #a0d5fe;
+  --accent-pale: #0c2e46;
+  --on-accent: #05101c;
+  --ok: #7ad198;
+  --ok-pale: #0f341e;
+  --warn: #eeab64;
+  --warn-pale: #3f2506;
+  --danger: #fd9c90;
+  --danger-pale: #441f1b;
+  --series-1: #76b2e1;
+  --series-2: #cda367;
+  --series-3: #8eb980;
+  --held: #34c3b6;
+  --actor-you: #6ac188;
+  --actor-model: #4fa0db;
+  --actor-tool: #e2975c;
+  --actor-session: #ae9cef;
+  --actor-runtime: #a0acb9;
+  --actor-error: #ec8d81;
+  --shadow-card: 0 18px 36px -22px rgb(0 0 0 / 0.85);
+  --raise: 0 0 0 1px var(--line), var(--shadow-card);
+  --chip: var(--paper);
+  --stage: #232a33;
+  --stage-edge: #2b323b;
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+}
